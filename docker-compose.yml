@@ -1,0 +1,31 @@
+
+services:
+  service1:
+    build: ./service1
+    container_name: service1
+    ports:
+      - "8080:8080"
+    networks:
+      - mynet
+
+  service2:
+    build: ./service2
+    container_name: service2
+    ports:
+      - "8091:8080"
+    networks:
+      - mynet
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - service1
+      - service2
+    networks:
+      - mynet
+
+networks:
+  mynet:
